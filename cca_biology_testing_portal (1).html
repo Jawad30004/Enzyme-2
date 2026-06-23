@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CCA Biology Testing Portal</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tailwind Configuration for Customs -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#F0F7FF',
+              100: '#E0EFFF',
+              200: '#BACDFF',
+              500: '#2563EB',
+              600: '#1D4ED8',
+              700: '#1E40AF',
+              deep: '#0F172A',
+              accent: '#06B6D4'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- jsPDF & autoTable CDNs for dynamic premium PDF Generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.29/jspdf.plugin.autotable.min.js"></script>
+  <!-- Canvas Confetti for Achievements -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <style>
+    /* Premium font and touch configurations */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 3px;
+    }
+    /* Anti-Copy Protection */
+    .noselect {
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      -khtml-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+  </style>
+</head>
+<body class="bg-[#F8FAFC] text-slate-800 min-h-screen flex flex-col noselect" id="main-body">
+
+  <!-- Header / Navigation Bar -->
+  <header class="bg-white border-b border-slate-100 sticky top-0 z-40 transition-all shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Left side: Academy Logo & Brand -->
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 bg-gradient-to-tr from-brand-500 to-brand-accent rounded-xl flex items-center justify-center text-white font-bold text-lg shadow-md shadow-brand-200">
+          <span>CCA</span>
+        </div>
+        <div>
+          <h1 class="text-base font-bold text-slate-900 tracking-tight leading-tight">Capital Coaching Academy</h1>
+          <p class="text-[11px] text-brand-600 font-semibold tracking-wider uppercase">Biology Portal</p>
+        </div>
+      </div>
+
+      <!-- Center details (Topic/Teacher) -->
+      <div class="hidden md:flex items-center space-x-4 text-xs font-medium text-slate-500">
+        <span class="bg-brand-50 text-brand-700 px-3 py-1 rounded-full border border-brand-100 flex items-center gap-1.5">
+          <i class="fa-solid fa-flask text-brand-500"></i>
+          Enzyme Structure & Characteristics
+        </span>
+        <span class="bg-emerald-50 text-emerald-700 px-3 py-1 rounded-full border border-emerald-100 flex items-center gap-1.5">
+          <i class="fa-solid fa-graduation-cap text-emerald-500"></i>
+          Sir Jawad
+        </span>
+      </div>
+
+      <!-- Right actions: Security Status & Fullscreen Toggle -->
+      <div class="flex items-center space-x-3">
+        <button id="fullscreen-btn" onclick="toggleFullscreen()" class="p-2 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-50 transition-colors" title="Toggle Fullscreen">
+          <i class="fa-solid fa-expand" id="fullscreen-icon"></i>
+        </button>
+        <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-50 text-red-700 border border-red-100 gap-1.5 animate-pulse">
+          <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
+          Secure Exam Mode
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-grow flex flex-col max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- WELCOME / REGISTRATION SCREEN -->
+    <section id="welcome-screen" class="my-auto max-w-2xl w-full mx-auto transition-all duration-300 transform">
+      <div class="bg-white rounded-2xl border border-slate-100 shadow-xl overflow-hidden">
+        <!-- Visual Accent Banner -->
+        <div class="bg-gradient-to-r from-brand-500 via-brand-600 to-brand-accent p-8 text-white relative overflow-hidden">
+          <div class="absolute -right-10 -bottom-10 opacity-10 text-9xl">
+            <i class="fa-solid fa-flask-vial"></i>
+          </div>
+          <div class="relative z-10">
+            <span class="bg-white/20 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-widest inline-block mb-3 backdrop-blur-sm">Official Assessment</span>
+            <h2 class="text-3xl font-extrabold tracking-tight">Biology Testing Platform</h2>
+            <p class="text-brand-100 mt-1.5 font-medium">Topic: Enzymes - Nature, Structure & Characteristics</p>
+          </div>
+        </div>
+
+        <div class="p-8 space-y-6">
+          <!-- Information Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 flex items-center space-x-3">
+              <div class="w-10 h-10 rounded-lg bg-brand-100 text-brand-600 flex items-center justify-center text-lg">
+                <i class="fa-solid fa-user-tie"></i>
+              </div>
+              <div>
+                <span class="text-slate-400 text-[10px] uppercase font-bold tracking-wider">Supervised By</span>
+                <p class="text-sm font-bold text-slate-800">Sir Jawad</p>
+              </div>
+            </div>
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 flex items-center space-x-3">
+              <div class="w-10 h-10 rounded-lg bg-brand-100 text-brand-600 flex items-center justify-center text-lg">
+                <i class="fa-solid fa-list-check"></i>
+              </div>
+              <div>
+                <span class="text-slate-400 text-[10px] uppercase font-bold tracking-wider">Total Assessment</span>
+                <p class="text-sm font-bold text-slate-800">30 Conceptual MCQs</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Description Box -->
+          <div class="bg-brand-50/50 p-4 rounded-xl border border-brand-100 text-xs text-brand-800 leading-relaxed space-y-2">
+            <p class="font-semibold flex items-center gap-1.5 text-brand-900">
+              <i class="fa-solid fa-circle-info text-brand-600"></i> Assessment Specifications & Instructions
+            </p>
+            <ul class="list-disc pl-4 space-y-1 text-slate-600">
+              <li>This test adheres strictly to standard patterns focusing on analytical and conceptual biochemistry.</li>
+              <li>Questions evaluate the fundamental properties of <strong>Enzymatic Catalysis, Structural Co-factors, Active Site Configuration, and Characteristics</strong>.</li>
+              <li>A safe-exam mode is active: text selection and right-clicks are restricted.</li>
+              <li>Upon submission, comprehensive results and customizable PDF mock papers will be generated.</li>
+            </ul>
+          </div>
+
+          <!-- Student Registration Form -->
+          <form id="student-form" onsubmit="event.preventDefault(); startLoadingSequence();" class="space-y-4">
+            <div>
+              <label for="student-name" class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Student Full Name <span class="text-rose-500">*</span></label>
+              <div class="relative">
+                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                  <i class="fa-solid fa-user"></i>
+                </div>
+                <input type="text" id="student-name" required class="block w-full pl-10 pr-3 py-3 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 text-sm transition-shadow shadow-sm" placeholder="e.g. Muhammad Ahmad">
+              </div>
+            </div>
+
+            <div>
+              <label for="father-name" class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Father's Name <span class="text-rose-500">*</span></label>
+              <div class="relative">
+                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                  <i class="fa-solid fa-user-friends"></i>
+                </div>
+                <input type="text" id="father-name" required class="block w-full pl-10 pr-3 py-3 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 text-sm transition-shadow shadow-sm" placeholder="e.g. Abdul Ghaffar">
+              </div>
+            </div>
+
+            <button type="submit" class="w-full bg-brand-500 hover:bg-brand-600 text-white font-bold py-3 px-6 rounded-xl transition-all shadow-lg shadow-brand-200 hover:shadow-brand-300 transform active:scale-[0.98] flex items-center justify-center space-x-2 text-sm mt-6">
+              <span>Enter Testing Portal</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOADING SCREEN -->
+    <section id="loading-screen" class="hidden my-auto max-w-md w-full mx-auto text-center p-8 transition-all duration-300">
+      <div class="bg-white border border-slate-100 rounded-2xl p-8 shadow-xl space-y-6">
+        <!-- Animating Core -->
+        <div class="relative w-24 h-24 mx-auto flex items-center justify-center">
+          <div class="absolute inset-0 border-4 border-brand-100 rounded-full"></div>
+          <div class="absolute inset-0 border-4 border-brand-500 border-t-transparent rounded-full animate-spin"></div>
+          <div class="text-brand-500 text-3xl">
+            <i class="fa-solid fa-flask animate-pulse"></i>
+          </div>
+        </div>
+        
+        <div class="space-y-2">
+          <h3 class="text-lg font-bold text-slate-950">Generating Customized Assessment</h3>
+          <p class="text-xs text-slate-400">Building 30 high-yield questions on Enzymes...</p>
+        </div>
+
+        <!-- Custom Mock Progression Bar -->
+        <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+          <div id="loading-progress-bar" class="bg-brand-500 h-full w-0 transition-all duration-300"></div>
+        </div>
+        <p id="loading-status-text" class="text-[10px] uppercase tracking-wider text-brand-600 font-bold">Initializing session</p>
+      </div>
+    </section>
+
+    <!-- MAIN QUIZ INTERFACE -->
+    <section id="quiz-screen" class="hidden grid grid-cols-1 lg:grid-cols-4 gap-6 items-start transition-all duration-300">
+      <!-- Left side: The main MCQ card & options -->
+      <div class="lg:col-span-3 space-y-4">
+        <!-- Quiz Control Card -->
+        <div class="bg-white border border-slate-100 shadow-sm rounded-xl p-4 sm:p-5 flex items-center justify-between">
+          <div class="flex items-center space-x-3">
+            <span class="w-10 h-10 bg-brand-50 text-brand-600 font-bold text-sm rounded-lg flex items-center justify-center" id="question-index-badge">
+              Q1
+            </span>
+            <div>
+              <div class="text-xs text-slate-400 font-medium">Topic Context</div>
+              <div class="text-xs font-bold text-brand-600" id="question-topic-badge">Enzyme Biochemistry</div>
+            </div>
+          </div>
+          <!-- Real-Time Stats/Timer -->
+          <div class="flex items-center space-x-4">
+            <div class="text-right">
+              <div class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Remaining Time</div>
+              <div class="text-sm font-black text-slate-900 tracking-tight flex items-center gap-1" id="timer-display">
+                <i class="fa-regular fa-clock text-brand-500 animate-pulse"></i> 30:00
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Question and Options Container -->
+        <div class="bg-white border border-slate-100 shadow-md rounded-2xl p-6 sm:p-8 relative overflow-hidden">
+          <!-- Background accent blob -->
+          <div class="absolute -top-40 -right-40 w-80 h-80 bg-brand-50 rounded-full blur-3xl opacity-60"></div>
+          
+          <div class="relative z-10 space-y-6">
+            <!-- Progress Bar -->
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs text-slate-400 font-bold uppercase">
+                <span>Progress</span>
+                <span id="quiz-progress-text">1 of 30 Answered (3%)</span>
+              </div>
+              <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+                <div id="quiz-progress-bar" class="bg-brand-500 h-full w-[3.33%] transition-all duration-300"></div>
+              </div>
+            </div>
+
+            <!-- Question Box -->
+            <div class="space-y-3">
+              <h4 class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed" id="question-text">
+                Loading question context...
+              </h4>
+            </div>
+
+            <!-- Custom Options Container -->
+            <div class="space-y-3" id="options-container">
+              <!-- Dynamically populated options -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Actions (Navigation Controls) -->
+        <div class="flex flex-col sm:flex-row justify-between items-center gap-3">
+          <div class="flex space-x-3 w-full sm:w-auto">
+            <button onclick="goToPrevQuestion()" id="prev-btn" class="flex-1 sm:flex-initial bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold px-5 py-3 rounded-xl transition-all text-xs flex items-center justify-center space-x-2">
+              <i class="fa-solid fa-arrow-left"></i>
+              <span>Previous</span>
+            </button>
+            <button onclick="goToNextQuestion()" id="next-btn" class="flex-1 sm:flex-initial bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold px-5 py-3 rounded-xl transition-all text-xs flex items-center justify-center space-x-2">
+              <span>Next Question</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+          <div class="flex space-x-3 w-full sm:w-auto">
+            <button onclick="toggleBookmarkCurrent()" id="bookmark-btn" class="flex-1 sm:flex-initial bg-amber-50 hover:bg-amber-100 text-amber-700 font-bold px-4 py-3 rounded-xl transition-all text-xs flex items-center justify-center space-x-2 border border-amber-200">
+              <i class="fa-regular fa-bookmark"></i>
+              <span id="bookmark-text">Flag Question</span>
+            </button>
+            <button onclick="confirmSubmitQuiz()" class="flex-1 sm:flex-initial bg-brand-500 hover:bg-brand-600 text-white font-bold px-6 py-3 rounded-xl transition-all text-xs flex items-center justify-center space-x-2 shadow-lg shadow-brand-100">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span>Submit Entire Quiz</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right side: Nav Grid & Progress Overview -->
+      <div class="lg:col-span-1 space-y-4">
+        <!-- Student Identity Summary -->
+        <div class="bg-white border border-slate-100 rounded-xl p-4 shadow-sm space-y-2">
+          <div class="text-xs text-slate-400 font-bold uppercase tracking-wider">Candidate File</div>
+          <div class="space-y-1">
+            <p class="text-sm font-bold text-slate-900 flex items-center gap-1.5 leading-none">
+              <i class="fa-solid fa-user-graduate text-brand-500"></i>
+              <span id="sidebar-student-name">Ahmad</span>
+            </p>
+            <p class="text-xs text-slate-400 flex items-center gap-1.5">
+              <i class="fa-solid fa-user-friends text-slate-300"></i>
+              S/O: <span id="sidebar-father-name">Ghaffar</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Question Map Card -->
+        <div class="bg-white border border-slate-100 rounded-xl p-4 shadow-sm space-y-4">
+          <div class="flex justify-between items-center border-b border-slate-50 pb-2">
+            <span class="text-xs font-bold uppercase text-slate-400 tracking-wider">Question Navigator</span>
+            <span class="text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full" id="navigator-ratio">0/30</span>
+          </div>
+
+          <!-- Navigator Buttons Grid -->
+          <div class="grid grid-cols-5 gap-2 custom-scrollbar overflow-y-auto max-h-64 pr-1" id="navigator-grid">
+            <!-- Populated via Javascript -->
+          </div>
+
+          <!-- Color Coding Map Legend -->
+          <div class="pt-2 border-t border-slate-50 grid grid-cols-2 gap-y-2 gap-x-1 text-[10px] text-slate-400 font-bold">
+            <div class="flex items-center space-x-1.5">
+              <span class="w-3 h-3 bg-brand-500 rounded-md border border-brand-200"></span>
+              <span>Answered</span>
+            </div>
+            <div class="flex items-center space-x-1.5">
+              <span class="w-3 h-3 bg-white rounded-md border-2 border-dashed border-slate-200"></span>
+              <span>Unattempted</span>
+            </div>
+            <div class="flex items-center space-x-1.5">
+              <span class="w-3 h-3 bg-amber-500 rounded-md"></span>
+              <span>Flagged / Review</span>
+            </div>
+            <div class="flex items-center space-x-1.5">
+              <span class="w-3 h-3 bg-white rounded-md border-2 border-brand-500"></span>
+              <span>Active</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUSTOM SUBMISSION MODAL -->
+    <div id="submit-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+      <div class="bg-white rounded-2xl max-w-md w-full border border-slate-100 shadow-2xl p-6 sm:p-8 text-center space-y-6">
+        <div class="w-16 h-16 bg-brand-50 rounded-full flex items-center justify-center mx-auto text-brand-500 text-2xl border border-brand-100">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <div class="space-y-2">
+          <h3 class="text-xl font-bold text-slate-900">Finish Assessment?</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            You are about to submit your 30-item Biology assessment. You cannot modify your responses after this final submission.
+          </p>
+        </div>
+        <!-- Submission Status Metrics -->
+        <div class="grid grid-cols-3 gap-3 bg-slate-50 p-4 rounded-xl text-xs font-bold text-slate-500">
+          <div>
+            <div class="text-brand-600 text-lg font-extrabold" id="modal-answered-count">0</div>
+            <div>Answered</div>
+          </div>
+          <div>
+            <div class="text-amber-500 text-lg font-extrabold" id="modal-flagged-count">0</div>
+            <div>Flagged</div>
+          </div>
+          <div>
+            <div class="text-slate-400 text-lg font-extrabold" id="modal-unanswered-count">30</div>
+            <div>Remaining</div>
+          </div>
+        </div>
+
+        <div class="flex gap-3">
+          <button onclick="closeSubmitModal()" class="flex-1 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold py-3 px-4 rounded-xl transition-all text-xs">
+            Continue Assessment
+          </button>
+          <button onclick="submitQuizFinal()" class="flex-1 bg-brand-500 hover:bg-brand-600 text-white font-bold py-3 px-4 rounded-xl transition-all text-xs shadow-lg shadow-brand-200">
+            Submit Now
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LEAVE WARNING DIALOG -->
+    <div id="leave-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+      <div class="bg-white rounded-2xl max-w-md w-full border border-slate-100 shadow-2xl p-6 text-center space-y-4">
+        <div class="w-12 h-12 bg-rose-50 text-rose-500 rounded-full flex items-center justify-center mx-auto text-xl border border-rose-100">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <h3 class="text-lg font-bold text-slate-900">Warning: Active Assessment</h3>
+        <p class="text-xs text-slate-400">
+          Leaving this tab or reloading will compromise your secure examination state. Please continue your assessment to prevent automatic submission.
+        </p>
+        <button onclick="closeLeaveModal()" class="w-full bg-brand-500 hover:bg-brand-600 text-white font-bold py-2.5 px-4 rounded-xl transition-all text-xs">
+          Return to Test
+        </button>
+      </div>
+    </div>
+
+    <!-- RESULTS & PERFORMANCE ANALYTICS DASHBOARD -->
+    <section id="results-screen" class="hidden space-y-6 transition-all duration-300">
+      <!-- Welcome Results Banner -->
+      <div class="bg-white rounded-2xl border border-slate-100 p-6 sm:p-8 shadow-sm flex flex-col md:flex-row justify-between items-center gap-6 relative overflow-hidden">
+        <div class="absolute -bottom-10 -left-10 text-9xl text-brand-50/70">
+          <i class="fa-solid fa-award"></i>
+        </div>
+        <div class="relative z-10 space-y-3 text-center md:text-left">
+          <span class="bg-brand-50 text-brand-700 border border-brand-100 text-[10px] font-bold uppercase px-3 py-1 rounded-full">Assessment Concluded</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-950 tracking-tight">Biology Assessment Dashboard</h2>
+          <p class="text-xs text-slate-400">Capital Coaching Academy • Master Evaluation System</p>
+          <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500 pt-2 font-medium">
+            <span><i class="fa-solid fa-user text-slate-300 mr-1.5"></i>Name: <strong class="text-slate-700" id="result-student-name"></strong></span>
+            <span><i class="fa-solid fa-user-friends text-slate-300 mr-1.5"></i>Father: <strong class="text-slate-700" id="result-father-name"></strong></span>
+            <span><i class="fa-solid fa-clock text-slate-300 mr-1.5"></i>Date: <strong class="text-slate-700" id="result-date"></strong></span>
+          </div>
+        </div>
+        <!-- Circular Score Indicator -->
+        <div class="relative w-32 h-32 flex items-center justify-center">
+          <svg class="w-full h-full transform -rotate-90">
+            <circle cx="64" cy="64" r="54" stroke="#F1F5F9" stroke-width="8" fill="transparent"/>
+            <circle cx="64" cy="64" r="54" stroke="#2563EB" stroke-width="8" fill="transparent" stroke-dasharray="339.29" stroke-dashoffset="339.29" id="score-circle" class="transition-all duration-1000 ease-out"/>
+          </svg>
+          <div class="absolute text-center">
+            <span class="text-2xl font-black text-slate-900 tracking-tight" id="score-percentage">0%</span>
+            <p class="text-[9px] uppercase tracking-wider text-slate-400 font-extrabold">Final Score</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Statistics Grid -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="bg-white border border-slate-100 p-4 rounded-xl shadow-xs flex items-center space-x-3.5">
+          <div class="w-10 h-10 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <div>
+            <span class="text-slate-400 text-[10px] uppercase font-bold tracking-wider">Obtained Marks</span>
+            <p class="text-lg font-bold text-slate-900" id="stats-marks">0 / 30</p>
+          </div>
+        </div>
+        <div class="bg-white border border-slate-100 p-4 rounded-xl shadow-xs flex items-center space-x-3.5">
+          <div class="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-circle-check"></i>
+          </div>
+          <div>
+            <span class="text-slate-400 text-[10px] uppercase font-bold tracking-wider">Correct</span>
+            <p class="text-lg font-bold text-slate-900 text-emerald-600" id="stats-correct">0</p>
+          </div>
+        </div>
+        <div class="bg-white border border-slate-100 p-4 rounded-xl shadow-xs flex items-center space-x-3.5">
+          <div class="w-10 h-10 rounded-lg bg-rose-50 text-rose-500 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-circle-xmark"></i>
+          </div>
+          <div>
+            <span class="text-slate-400 text-[10px] uppercase font-bold tracking-wider">Incorrect</span>
+            <p class="text-lg font-bold text-slate-900 text-rose-500" id="stats-incorrect">0</p>
+          </div>
+        </div>
+        <div class="bg-white border border-slate-100 p-4 rounded-xl shadow-xs flex items-center space-x-3.5">
+          <div class="w-10 h-10 rounded-lg bg-slate-50 text-slate-500 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-circle-minus"></i>
+          </div>
+          <div>
+            <span class="text-slate-400 text-[10px] uppercase font-bold tracking-wider">Unattempted</span>
+            <p class="text-lg font-bold text-slate-900" id="stats-unattempted">0</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Analytics Dashboard (Strength/Weakness Insights) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Performance Feedback -->
+        <div class="bg-white border border-slate-100 rounded-2xl p-6 shadow-sm space-y-4">
+          <h3 class="text-sm font-extrabold uppercase text-slate-400 tracking-wider flex items-center gap-1.5 border-b border-slate-50 pb-2">
+            <i class="fa-solid fa-chart-line text-brand-500"></i> Performance Insights
+          </h3>
+          <div class="space-y-4">
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+              <span class="text-[10px] font-bold uppercase text-brand-600">Teacher's Evaluation Remarks</span>
+              <p class="text-sm font-semibold text-slate-800 mt-1" id="teacher-remarks">Loading remarks...</p>
+            </div>
+            <!-- Strengths and Weaknesses lists -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="space-y-2">
+                <span class="text-[10px] font-bold text-emerald-600 uppercase flex items-center gap-1"><i class="fa-solid fa-circle-up"></i> Conceptual Strengths</span>
+                <ul class="text-xs text-slate-600 space-y-1.5 pl-4 list-disc" id="strength-areas">
+                  <!-- JS Injection -->
+                </ul>
+              </div>
+              <div class="space-y-2">
+                <span class="text-[10px] font-bold text-rose-500 uppercase flex items-center gap-1"><i class="fa-solid fa-circle-down"></i> Areas For Revision</span>
+                <ul class="text-xs text-slate-600 space-y-1.5 pl-4 list-disc" id="weak-areas">
+                  <!-- JS Injection -->
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PDF Export Options & Portal Control Panel -->
+        <div class="bg-white border border-slate-100 rounded-2xl p-6 shadow-sm space-y-4 flex flex-col justify-between">
+          <div>
+            <h3 class="text-sm font-extrabold uppercase text-slate-400 tracking-wider flex items-center gap-1.5 border-b border-slate-50 pb-2">
+              <i class="fa-solid fa-file-pdf text-brand-500"></i> Academy Export Center
+            </h3>
+            <p class="text-xs text-slate-500 leading-relaxed mt-2">
+              Capital Coaching Academy provides dual authentic outputs. You can export a personal performance ledger or compile a standardized workbook printable practice booklet matching class specifications.
+            </p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+            <button onclick="downloadPerformanceReport()" class="bg-brand-50 flex items-center justify-center gap-2 border border-brand-200 text-brand-700 hover:bg-brand-100 py-3.5 px-4 rounded-xl text-xs font-bold transition-all shadow-sm">
+              <i class="fa-solid fa-user-check text-base"></i>
+              <span>Download Performance PDF</span>
+            </button>
+            <button onclick="downloadPracticeBooklet()" class="bg-emerald-50 flex items-center justify-center gap-2 border border-emerald-200 text-emerald-700 hover:bg-emerald-100 py-3.5 px-4 rounded-xl text-xs font-bold transition-all shadow-sm">
+              <i class="fa-solid fa-book-open text-base"></i>
+              <span>Download Practice PDF</span>
+            </button>
+          </div>
+          <button onclick="location.reload()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3.5 px-4 rounded-xl text-xs transition-all flex items-center justify-center gap-2 mt-2 shadow-md">
+            <i class="fa-solid fa-rotate-left"></i>
+            <span>Restart New Exam Session</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- IN-DEPTH CONCEPT REVIEW SYSTEM -->
+      <div class="bg-white border border-slate-100 rounded-2xl p-6 shadow-sm space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-950">Biology Assessment Analysis</h3>
+            <p class="text-xs text-slate-400">Step-by-step post-exam discussion with textbook notes integration.</p>
+          </div>
+          <!-- Question Filters -->
+          <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl text-[10px] font-bold text-slate-500">
+            <button onclick="filterReviews('all')" class="px-3 py-1.5 rounded-lg text-slate-700 bg-white shadow-xs" id="filter-all">All (30)</button>
+            <button onclick="filterReviews('correct')" class="px-3 py-1.5 rounded-lg" id="filter-correct">Correct</button>
+            <button onclick="filterReviews('incorrect')" class="px-3 py-1.5 rounded-lg" id="filter-incorrect">Incorrect</button>
+            <button onclick="filterReviews('unattempted')" class="px-3 py-1.5 rounded-lg" id="filter-unattempted">Skipped</button>
+          </div>
+        </div>
+
+        <!-- Review Question Cards Container -->
+        <div class="space-y-6" id="review-cards-container">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Info -->
+  <footer class="bg-white border-t border-slate-100 py-6 mt-12 text-center text-xs text-slate-400 font-medium">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-3">
+      <p>© 2026 Capital Coaching Academy (CCA). All Rights Reserved.</p>
+      <div class="flex items-center space-x-4">
+        <span>Instructor: Sir Jawad</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-slate-200"></span>
+        <span>Secure Core v2.9</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // COMPLETE 30-QUESTION MASTER DATABASE (Enzyme Models, Inhibitors, Active Site Structure)
+    const MCQS = [
+      {
+        id: 1,
+        topic: "Active Site Structure",
+        difficulty: "Moderate",
+        question: "The active site is the specific region of the enzyme responsible for catalytic activity. What percentage of the total enzyme volume does the active site typically occupy?",
+        options: [
+          "1% to 5%",
+          "10% to 20%",
+          "40% to 50%",
+          "Over 80%"
+        ],
+        correct: 1, // B
+        explanation: "The active site constitutes a very small portion, typically only 10% to 20%, of the total volume of the globular enzyme.",
+        mdcatPoint: "The remaining bulk of the enzyme protein maintains the necessary 3D structural framework to support the active site."
+      },
+      {
+        id: 2,
+        topic: "Active Site Structure",
+        difficulty: "Moderate",
+        question: "The structural 3D cavity of an enzyme's active site is generally composed of how many specific amino acids?",
+        options: [
+          "1 to 2 amino acids",
+          "3 to 12 amino acids",
+          "50 to 100 amino acids",
+          "More than 200 amino acids"
+        ],
+        correct: 1, // B
+        explanation: "An active site is typically composed of a small cluster of just 3 to 12 critical amino acids that actively participate in substrate binding and catalysis.",
+        mdcatPoint: "These few amino acids may be scattered widely along the primary sequence but are brought together by tertiary folding."
+      },
+      {
+        id: 3,
+        topic: "Active Site Structure",
+        difficulty: "Challenging",
+        question: "The active site of the enzyme Aldolase specifically contains which of the following combinations of amino acid residues?",
+        options: [
+          "Serine, aspartate, and valine",
+          "Glycine, histidine, and alanine",
+          "Cysteine, methionine, and proline",
+          "Leucine, isoleucine, and tryptophan"
+        ],
+        correct: 1, // B
+        explanation: "The active site of Aldolase is specifically characterized by the presence of glycine, histidine, and alanine residues.",
+        mdcatPoint: "Specific amino acid configurations define the catalytic properties of the enzyme's active site."
+      },
+      {
+        id: 4,
+        topic: "Active Site Formation",
+        difficulty: "Easy",
+        question: "How are the few functional amino acids of the active site brought together to form the catalytic cavity?",
+        options: [
+          "Through primary structure peptide bonds exclusively",
+          "Through secondary and tertiary folding of the polypeptide chain",
+          "Through binding of competitive inhibitors",
+          "Through the addition of inorganic cofactors"
+        ],
+        correct: 1, // B
+        explanation: "The amino acids making up the active site may be scattered widely along the linear polypeptide chain but are physically brought together in a specific fashion due to secondary and tertiary folding.",
+        mdcatPoint: "This explains why denaturation (which destroys 3D folding) completely eliminates enzyme activity."
+      },
+      {
+        id: 5,
+        topic: "Active Site Properties",
+        difficulty: "Moderate",
+        question: "Which term accurately describes the chemical environment of a typical active site cavity?",
+        options: [
+          "A purely hydrophobic flat plane",
+          "A charge-bearing hydrophilic cleft",
+          "A solid lipid matrix",
+          "A highly acidic enclosed core"
+        ],
+        correct: 1, // B
+        explanation: "The active site is a charge-bearing hydrophilic cleft designed to interact securely with the polar groups of specific substrates.",
+        mdcatPoint: "The electrostatic charges facilitate binding and help stabilize the transition state."
+      },
+      {
+        id: 6,
+        topic: "Active Site Structure",
+        difficulty: "Moderate",
+        question: "While most enzymes possess a single active site, which of the following enzymes is known to have more than one active site?",
+        options: [
+          "Lipase",
+          "DNA polymerase",
+          "Amylase",
+          "Catalase"
+        ],
+        correct: 1, // B
+        explanation: "An enzyme may have one or more active sites; DNA polymerase is a classic example of an enzyme with multiple active sites (for polymerization and proofreading exonuclease activity).",
+        mdcatPoint: "Complex multisubunit enzymes often have multiple active sites per complex."
+      },
+      {
+        id: 7,
+        topic: "Models of Enzyme Action",
+        difficulty: "Easy",
+        question: "The Lock and Key Model of enzyme action, which proposed a perfectly rigid complementary fit between enzyme and substrate, was introduced by:",
+        options: [
+          "Daniel Koshland (1959)",
+          "Michaelis and Menten (1913)",
+          "Emil Fischer (1894)",
+          "Louis Pasteur (1857)"
+        ],
+        correct: 2, // C
+        explanation: "Emil Fischer proposed the Lock and Key model in 1894, comparing the specific fit of a substrate into the active site to a key fitting into a lock.",
+        mdcatPoint: "This model assumes the active site is completely rigid and structurally unchanged before and after the reaction."
+      },
+      {
+        id: 8,
+        topic: "Models of Enzyme Action",
+        difficulty: "Moderate",
+        question: "Which of the following is the primary limitation of the Lock and Key Model?",
+        options: [
+          "It fails to explain the formation of an enzyme-substrate complex.",
+          "It assumes a completely rigid active site and fails to explain enzyme flexibility.",
+          "It only applies to RNA-based ribozymes.",
+          "It requires the presence of irreversible inhibitors to work."
+        ],
+        correct: 1, // B
+        explanation: "The major limitation of the Lock and Key model is its assumption of a rigid active site, which could not explain the conformational flexibility and dynamic binding observed in many enzymes.",
+        mdcatPoint: "This rigid limitation led to the later development of the Induced-Fit model."
+      },
+      {
+        id: 9,
+        topic: "Models of Enzyme Action",
+        difficulty: "Moderate",
+        question: "According to the Lock and Key model, which types of enzymes generally operate via this rigid binding mechanism?",
+        options: [
+          "Regulatory enzymes (e.g., Hexokinase)",
+          "Allosteric enzymes",
+          "Non-regulatory enzymes (e.g., lipase, maltase, sucrase)",
+          "DNA polymerases"
+        ],
+        correct: 2, // C
+        explanation: "Enzymes operating via the Lock and Key mechanism are generally non-regulatory, highly specific enzymes like lipase, maltase, and sucrase.",
+        mdcatPoint: "These simple digestive enzymes do not require complex conformational shifts to initiate catalysis."
+      },
+      {
+        id: 10,
+        topic: "Models of Enzyme Action",
+        difficulty: "Easy",
+        question: "The Induced-Fit Model of enzyme action, which suggests the substrate induces a conformational change in the enzyme upon binding, was proposed by:",
+        options: [
+          "Emil Fischer",
+          "Daniel Koshland",
+          "Eduard Buchner",
+          "Wilhelm Kuhne"
+        ],
+        correct: 1, // B
+        explanation: "Daniel Koshland proposed the Induced-Fit Model in 1959 to explain enzyme flexibility during substrate binding.",
+        mdcatPoint: "This model effectively replaced the Lock and Key model as the primary paradigm for complex enzyme interactions."
+      },
+      {
+        id: 11,
+        topic: "Models of Enzyme Action",
+        difficulty: "Moderate",
+        question: "In the Induced-Fit Model, what is the best analogy used to describe the interaction between the enzyme and the substrate?",
+        options: [
+          "A puzzle piece fitting into an exact cutout",
+          "A lock and a precise key",
+          "A hand fitting into a glove",
+          "Two magnets attracting each other"
+        ],
+        correct: 2, // C
+        explanation: "The Induced-Fit Model uses the analogy of a hand fitting into a glove, where the glove (the enzyme) is shaped and adjusted by the insertion of the hand (the substrate).",
+        mdcatPoint: "The active site molds itself securely around the substrate to facilitate the reaction."
+      },
+      {
+        id: 12,
+        topic: "Active Site Structure",
+        difficulty: "Challenging",
+        question: "According to the Induced-Fit Model, the active site is divided into two functional regions: the catalytic site and the:",
+        options: [
+          "Allosteric site",
+          "Binding site (Buttressing site)",
+          "Prosthetic site",
+          "Coenzyme cleft"
+        ],
+        correct: 1, // B
+        explanation: "The Induced-Fit Model describes the active site as having two components: a binding/buttressing site for substrate recognition and anchoring, and a catalytic site for performing the chemical reaction.",
+        mdcatPoint: "The binding site positions the substrate perfectly so the catalytic site can break or form chemical bonds."
+      },
+      {
+        id: 13,
+        topic: "Models of Enzyme Action",
+        difficulty: "Moderate",
+        question: "Which types of enzymes typically follow the dynamic mechanisms proposed by Koshland's Induced-Fit Model?",
+        options: [
+          "Non-regulatory digestive enzymes only",
+          "Simple enzymes like lipase and sucrase",
+          "Regulatory or allosteric enzymes (e.g., Hexokinase)",
+          "Ribozymes only"
+        ],
+        correct: 2, // C
+        explanation: "Enzymes that follow the Induced-Fit mechanism are typically regulatory or allosteric enzymes, such as Hexokinase, which require conformational shifts for activity and regulation.",
+        mdcatPoint: "Conformational flexibility is crucial for enzymes involved in complex metabolic control."
+      },
+      {
+        id: 14,
+        topic: "Models of Enzyme Action",
+        difficulty: "Easy",
+        question: "The theory stating that an enzyme combines with the substrate to form an intermediate (E-S complex) before breaking down into free enzyme and product was introduced in 1913. It is known as the:",
+        options: [
+          "Fischer's Lock and Key Theory",
+          "Koshland's Induced-Fit Theory",
+          "Michaelis-Menten Theory",
+          "Pasteur Fermentation Theory"
+        ],
+        correct: 2, // C
+        explanation: "The Michaelis-Menten Theory (1913), also known as the Enzyme-Substrate Complex Theory, formalized the E + S &rightleftharpoons; E-S &rarr; E + P pathway.",
+        mdcatPoint: "This forms the foundational mathematical basis for all enzyme kinetics studied today."
+      },
+      {
+        id: 15,
+        topic: "Enzyme Inhibitors",
+        difficulty: "Easy",
+        question: "Which of the following describes a competitive enzyme inhibitor?",
+        options: [
+          "It binds permanently to the allosteric site.",
+          "It is a structural analogue that closely resembles the substrate.",
+          "It destroys the primary structure of the enzyme.",
+          "It only binds to the enzyme-substrate (E-S) complex."
+        ],
+        correct: 1, // B
+        explanation: "A competitive inhibitor is a structural analogue of the normal substrate. It mimics the substrate's shape and directly competes for access to the active site.",
+        mdcatPoint: "Because it competes for the active site, competitive inhibition can be overcome by increasing substrate concentration."
+      },
+      {
+        id: 16,
+        topic: "Enzyme Inhibitors",
+        difficulty: "Moderate",
+        question: "How can the effects of a competitive inhibitor be completely overcome in a biochemical reaction?",
+        options: [
+          "By increasing the temperature",
+          "By adding an allosteric activator",
+          "By significantly increasing the substrate concentration",
+          "By decreasing the pH"
+        ],
+        correct: 2, // C
+        explanation: "Because a competitive inhibitor does not permanently damage the enzyme, flooding the system with massive amounts of substrate out-competes the inhibitor for the active site.",
+        mdcatPoint: "Competitive inhibitors increase the apparent K<sub>m</sub> but do not alter the V<sub>max</sub>."
+      },
+      {
+        id: 17,
+        topic: "Enzyme Inhibitors",
+        difficulty: "Challenging",
+        question: "Sulphonamide acts as a competitive inhibitor by acting as an analogue for P-amino benzoic acid (PABA). Which enzyme does it inhibit in microorganisms?",
+        options: [
+          "Succinate dehydrogenase",
+          "Acid phosphatase",
+          "Pteroid synthetase",
+          "Cytochrome oxidase"
+        ],
+        correct: 2, // C
+        explanation: "Sulphonamide mimics PABA and competitively inhibits pteroid synthetase, an enzyme necessary for folic acid synthesis in microorganisms.",
+        mdcatPoint: "This selective inhibition is the basis for using sulfa drugs as antibiotics."
+      },
+      {
+        id: 18,
+        topic: "Enzyme Inhibitors",
+        difficulty: "Moderate",
+        question: "Malonate competitively inhibits the enzyme succinate dehydrogenase in the Krebs cycle because its chemical structure closely resembles that of:",
+        options: [
+          "Fumarate",
+          "Pyruvate",
+          "Citrate",
+          "Succinate"
+        ],
+        correct: 3, // D
+        explanation: "Malonate is a classic competitive inhibitor because it strongly resembles the natural substrate, succinate, competing for the active site of succinate dehydrogenase.",
+        mdcatPoint: "This inhibition prevents the formation of fumarate in the citric acid cycle."
+      },
+      {
+        id: 19,
+        topic: "Enzyme Inhibitors",
+        difficulty: "Moderate",
+        question: "Which of the following characteristics accurately defines a non-competitive inhibitor?",
+        options: [
+          "It competes directly with the substrate for the active site.",
+          "It binds to an allosteric site and is structurally different from the substrate.",
+          "It binds only to the E-S complex.",
+          "It is always a heavy metal that covalently destroys the enzyme."
+        ],
+        correct: 1, // B
+        explanation: "Non-competitive inhibitors do not resemble the substrate and do not compete for the active site. Instead, they bind to a distinct regulatory site, called an allosteric site, which structurally alters the active site.",
+        mdcatPoint: "Binding to the allosteric site induces a conformational change that prevents the active site from performing catalysis."
+      },
+      {
+        id: 20,
+        topic: "Enzyme Inhibitors",
+        difficulty: "Challenging",
+        question: "In non-competitive inhibition, what intermediate complexes are capable of being formed during the reaction?",
+        options: [
+          "Only the Enzyme-Inhibitor (E-I) complex",
+          "Only the Enzyme-Substrate-Inhibitor (E-I-S) complex",
+          "Both the Enzyme-Inhibitor (E-I) and Enzyme-Inhibitor-Substrate (E-I-S) complexes",
+          "No complexes are formed; the enzyme is destroyed."
+        ],
+        correct: 2, // C
+        explanation: "Because the non-competitive inhibitor binds away from the active site, it can bind to the free enzyme (forming E-I) or the enzyme-substrate complex (forming E-I-S).",
+        mdcatPoint: "The resulting E-I-S complex breaks down to product at a much slower rate, reducing the overall V<sub>max</sub>."
+      },
+      {
+        id: 21,
+        topic: "Enzyme Inhibitors",
+        difficulty: "Moderate",
+        question: "Ethanol and certain narcotic drugs are known to act as non-competitive inhibitors for which of the following enzymes?",
+        options: [
+          "Succinate dehydrogenase",
+          "Pteroid synthetase",
+          "Acid phosphatases",
+          "Cytochrome oxidase"
+        ],
+        correct: 2, // C
+        explanation: "Ethanol and narcotics non-competitively inhibit the activity of acid phosphatases by binding away from the active site.",
+        mdcatPoint: "Another classical example of non-competitive inhibition is trypsin inhibitors found in raw eggs."
+      },
+      {
+        id: 22,
+        topic: "Enzyme Inhibitors",
+        difficulty: "Challenging",
+        question: "Which type of enzyme inhibitor binds exclusively to the Enzyme-Substrate (E-S) complex and has zero affinity for the free enzyme?",
+        options: [
+          "Competitive inhibitor",
+          "Non-competitive inhibitor",
+          "Uncompetitive inhibitor",
+          "Irreversible inhibitor"
+        ],
+        correct: 2, // C
+        explanation: "Uncompetitive inhibitors are rare; they only recognize and bind to the enzyme after the substrate has bound, locking the E-S complex so no product can be formed.",
+        mdcatPoint: "Uncompetitive inhibition lowers both V<sub>max</sub> and apparent K<sub>m</sub>."
+      },
+      {
+        id: 23,
+        topic: "Enzyme Inhibitors",
+        difficulty: "Moderate",
+        question: "Irreversible inhibitors permanently inactivate enzymes. Mechanistically, how do they accomplish this?",
+        options: [
+          "By temporarily occupying the binding site",
+          "By forming stable, covalent bonds with R-groups of amino acids in the active site",
+          "By changing the pH of the surrounding solution",
+          "By competing with the substrate until equilibrium is reached"
+        ],
+        correct: 1, // B
+        explanation: "Irreversible inhibitors (often group-specific poisons) react covalently with specific amino acid R-groups in the active site, forming unbreakable bonds that destroy catalytic ability.",
+        mdcatPoint: "These inhibitors cannot be removed by simply increasing substrate concentration."
+      },
+      {
+        id: 24,
+        topic: "Enzyme Inhibitors",
+        difficulty: "Challenging",
+        question: "Heavy metals like Ag<sup>+</sup>, Hg<sup>2+</sup>, and Pb<sup>2+</sup> act as irreversible inhibitors. Which specific amino acid group in the active site do they react with?",
+        options: [
+          "The carboxyl group of glutamate",
+          "The amino group of lysine",
+          "The sulfhydryl group (SH) of cysteine",
+          "The hydroxyl group of serine"
+        ],
+        correct: 2, // C
+        explanation: "Heavy metal ions exhibit profound toxicity because they react forcefully with the sulfhydryl (SH) groups of cysteine residues within the active sites of numerous critical enzymes.",
+        mdcatPoint: "This binding forms stable metal-sulfide bonds, permanently inactivating the enzyme."
+      },
+      {
+        id: 25,
+        topic: "Enzyme Inhibitors",
+        difficulty: "Moderate",
+        question: "Cyanide is a potent poison that acts as an irreversible inhibitor during cellular respiration. Which target enzyme does it specifically inhibit?",
+        options: [
+          "Hexokinase",
+          "Cytochrome oxidase in the ETC",
+          "Succinate dehydrogenase",
+          "Delta-aminolevulenic acid synthetase"
+        ],
+        correct: 1, // B
+        explanation: "Cyanide irreversibly binds to the iron (Fe) atom present in the prosthetic group of Cytochrome oxidase (Complex IV) in the electron transport chain.",
+        mdcatPoint: "This instantly halts cellular respiration and ATP production, leading to rapid cell death."
+      },
+      {
+        id: 26,
+        topic: "Allosteric Enzymes",
+        difficulty: "Easy",
+        question: "What is the defining structural characteristic of an Allosteric (Regulatory) enzyme?",
+        options: [
+          "It lacks an active site entirely.",
+          "It has a site other than the active site specific for its modulator.",
+          "It is composed only of RNA.",
+          "It operates purely via the Lock and Key mechanism."
+        ],
+        correct: 1, // B
+        explanation: "From the Greek 'allo' (other) and 'steros' (site), allosteric enzymes possess secondary regulatory sites where specific modulators can bind to increase or decrease enzyme activity.",
+        mdcatPoint: "These enzymes are critical for regulating the flux through metabolic pathways."
+      },
+      {
+        id: 27,
+        topic: "Models of Enzyme Action",
+        difficulty: "Moderate",
+        question: "According to Emil Fischer's Lock and Key model of enzyme action, what is the primary structural assumption made regarding the active site of the enzyme?",
+        options: [
+          "It is highly flexible and dynamic, constantly remodeling its shape.",
+          "It is completely rigid, pre-formed, and perfectly complementary to the substrate before binding.",
+          "It only forms when the enzyme associates with organic coenzymes.",
+          "It is composed of a non-specific flat plane that accepts any lipid molecule."
+        ],
+        correct: 1, // B
+        explanation: "Emil Fischer's model assumed that the active site is completely rigid, stable, and pre-shaped to match the substrate exactly, like a key fits into a lock.",
+        mdcatPoint: "The rigidity of the active site is the main limitation of this model, as it cannot explain structural changes observed in active enzymes."
+      },
+      {
+        id: 28,
+        topic: "Enzyme Inhibitors",
+        difficulty: "Moderate",
+        question: "Which of the following characteristics accurately defines the molecular structure and behavior of a competitive inhibitor?",
+        options: [
+          "It binds covalently to the catalytic site, permanently inactivating the enzyme.",
+          "It binds to an allosteric site, altering the 3D conformation of the active site.",
+          "It is a structural analogue of the substrate that competes directly for the active site.",
+          "It binds exclusively to the enzyme-substrate complex after it has fully formed."
+        ],
+        correct: 2, // C
+        explanation: "Competitive inhibitors are structural analogues of the natural substrate. Due to this similarity, they compete directly for binding at the enzyme's active site.",
+        mdcatPoint: "Competitive inhibition can be overcome by increasing substrate concentration to out-compete the inhibitor."
+      },
+      {
+        id: 29,
+        topic: "Enzyme Inhibitors",
+        difficulty: "Moderate",
+        question: "Where does a non-competitive inhibitor bind on an enzyme, and how does this affect its competition with the substrate?",
+        options: [
+          "It binds directly to the active site and competes with the substrate.",
+          "It binds to an allosteric site (other than the active site) and does not compete with the substrate.",
+          "It binds to the carbohydrate chains of the enzyme to block translation.",
+          "It binds exclusively to the inorganic metallic activator in the cytoplasm."
+        ],
+        correct: 1, // B
+        explanation: "Non-competitive inhibitors do not compete with the substrate for the active site. Instead, they bind to an allosteric site, causing a conformational change that inactivates the catalytic site.",
+        mdcatPoint: "Since non-competitive inhibitors bind to a separate site, increasing substrate concentration cannot overcome this type of inhibition."
+      },
+      {
+        id: 30,
+        topic: "Active Site Structure",
+        difficulty: "Challenging",
+        question: "According to Koshland's Induced-Fit Model, the active site contains two separate functional sub-sites. What are they?",
+        options: [
+          "The apoenzyme site and the coenzyme site",
+          "The binding (buttressing) site and the catalytic site",
+          "The prosthetic site and the inorganic activator site",
+          "The transition site and the ground state site"
+        ],
+        correct: 1, // B
+        explanation: "Koshland's model proposes that the active site contains a binding (or buttressing) site responsible for substrate recognition and a catalytic site that executes the chemical reaction.",
+        mdcatPoint: "The binding site establishes initial weak interactions with the substrate, inducing the conformational shift that activates the catalytic site."
+      }
+    ];
+
+    // STATE VARIABLES
+    let studentData = { name: '', father: '' };
+    let userAnswers = Array(30).fill(null);
+    let flaggedQuestions = Array(30).fill(false);
+    let currentQuestionIndex = 0;
+    let timerInterval = null;
+    let timeRemaining = 30 * 60; // 30 minutes in seconds
+    let activeFilter = 'all';
+
+    // SECURITY COMPLIANCE: Disable Inspect Elements / Copys
+    document.addEventListener('contextmenu', (e) => e.preventDefault());
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && (e.key === 'c' || e.key === 'u' || e.key === 'i' || e.key === 'j' || e.key === 's')) {
+        e.preventDefault();
+      }
+    });
+
+    // LEAVE WARNING STATE
+    window.addEventListener('beforeunload', (e) => {
+      if (studentData.name && !timerInterval === null) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    });
+
+    function showLeaveModal() {
+      document.getElementById('leave-modal').classList.remove('hidden');
+    }
+    function closeLeaveModal() {
+      document.getElementById('leave-modal').classList.add('hidden');
+    }
+
+    // TOGGLE FULLSCREEN
+    function toggleFullscreen() {
+      const elem = document.documentElement;
+      const icon = document.getElementById('fullscreen-icon');
+      if (!document.fullscreenElement) {
+        elem.requestFullscreen().then(() => {
+          icon.className = 'fa-solid fa-compress';
+        }).catch(err => console.log(err));
+      } else {
+        document.exitFullscreen().then(() => {
+          icon.className = 'fa-solid fa-expand';
+        });
+      }
+    }
+
+    // LOADING SEQUENCE ANIMATION
+    function startLoadingSequence() {
+      const name = document.getElementById('student-name').value.trim();
+      const father = document.getElementById('father-name').value.trim();
+
+      if (!name || !father) return;
+
+      studentData.name = name;
+      studentData.father = father;
+
+      // Swap views: Welcome to Loading
+      document.getElementById('welcome-screen').classList.add('hidden');
+      document.getElementById('loading-screen').classList.remove('hidden');
+
+      // Populate Name/Father metadata
+      document.getElementById('sidebar-student-name').innerText = name;
+      document.getElementById('sidebar-father-name').innerText = father;
+
+      let progress = 0;
+      const progressInterval = setInterval(() => {
+        progress += 5;
+        document.getElementById('loading-progress-bar').style.width = `${progress}%`;
+
+        if (progress === 25) {
+          document.getElementById('loading-status-text').innerText = "Connecting security system...";
+        } else if (progress === 50) {
+          document.getElementById('loading-status-text').innerText = "Loading Enzyme Models Matrix...";
+        } else if (progress === 75) {
+          document.getElementById('loading-status-text').innerText = "Finalizing scoring module...";
+        } else if (progress >= 100) {
+          clearInterval(progressInterval);
+          startQuizSession();
+        }
+      }, 100);
+    }
+
+    // INITIATE ACTIVE EXAMINATIONS
+    function startQuizSession() {
+      document.getElementById('loading-screen').classList.add('hidden');
+      document.getElementById('quiz-screen').classList.remove('hidden');
+
+      // Reset state variables
+      currentQuestionIndex = 0;
+      userAnswers = Array(30).fill(null);
+      flaggedQuestions = Array(30).fill(false);
+
+      // Render structures
+      renderNavigator();
+      loadQuestion(0);
+      startTimer();
+    }
+
+    // RUN TIME MODULE
+    function startTimer() {
+      timeRemaining = 30 * 60; // reset
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        timeRemaining--;
+        if (timeRemaining <= 0) {
+          clearInterval(timerInterval);
+          submitQuizFinal();
+        } else {
+          const minutes = Math.floor(timeRemaining / 60);
+          const seconds = timeRemaining % 60;
+          document.getElementById('timer-display').innerHTML = `
+            <i class="fa-regular fa-clock text-brand-500 animate-pulse"></i> 
+            ${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}
+          `;
+        }
+      }, 1000);
+    }
+
+    // RENDER QUESTIONS MAP
+    function renderNavigator() {
+      const grid = document.getElementById('navigator-grid');
+      grid.innerHTML = '';
+      
+      let answeredCount = 0;
+
+      for (let i = 0; i < 30; i++) {
+        const btn = document.createElement('button');
+        btn.id = `nav-btn-${i}`;
+        btn.innerText = i + 1;
+        
+        // Calculate style dynamic status
+        let styles = "w-full aspect-square rounded-lg font-bold text-xs border transition-all flex items-center justify-center ";
+        
+        if (i === currentQuestionIndex) {
+          styles += "border-2 border-brand-500 bg-brand-50 text-brand-700 ring-2 ring-brand-100 ";
+        } else if (flaggedQuestions[i]) {
+          styles += "bg-amber-500 text-white border-amber-500 ";
+        } else if (userAnswers[i] !== null) {
+          styles += "bg-brand-500 text-white border-brand-500 ";
+          answeredCount++;
+        } else {
+          styles += "bg-white text-slate-500 border-slate-200 hover:bg-slate-50 ";
+        }
+
+        btn.className = styles;
+        btn.onclick = () => loadQuestion(i);
+        grid.appendChild(btn);
+      }
+
+      // Ratios
+      document.getElementById('navigator-ratio').innerText = `${answeredCount}/30`;
+      document.getElementById('quiz-progress-text').innerText = `${answeredCount} of 30 Answered (${Math.round((answeredCount/30)*100)}%)`;
+      document.getElementById('quiz-progress-bar').style.width = `${(answeredCount/30)*100}%`;
+    }
+
+    // LOAD SINGLE MCQ DETAILS
+    function loadQuestion(index) {
+      currentQuestionIndex = index;
+      const mcq = MCQS[index];
+
+      // Update question badges
+      document.getElementById('question-index-badge').innerText = `Q${index + 1}`;
+      document.getElementById('question-topic-badge').innerText = mcq.topic;
+      document.getElementById('question-text').innerHTML = mcq.question;
+
+      // Render custom cards options
+      const container = document.getElementById('options-container');
+      container.innerHTML = '';
+
+      mcq.options.forEach((opt, idx) => {
+        const optionLetter = String.fromCharCode(65 + idx); // A, B, C, D
+        const isSelected = userAnswers[index] === idx;
+
+        const card = document.createElement('div');
+        card.onclick = () => selectOption(idx);
+        card.className = `border rounded-xl p-4 flex items-center space-x-3.5 cursor-pointer transition-all ${
+          isSelected 
+            ? 'border-brand-500 bg-brand-50/50 shadow-sm ring-2 ring-brand-100' 
+            : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50'
+        }`;
+
+        card.innerHTML = `
+          <span class="w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center transition-colors ${
+            isSelected 
+              ? 'bg-brand-500 text-white' 
+              : 'bg-slate-100 text-slate-500'
+          }">${optionLetter}</span>
+          <span class="text-xs sm:text-sm font-medium ${isSelected ? 'text-brand-950' : 'text-slate-700'}">${opt}</span>
+        `;
+        container.appendChild(card);
+      });
+
+      // Update control triggers
+      document.getElementById('prev-btn').disabled = index === 0;
+      document.getElementById('prev-btn').className = index === 0
+        ? "flex-1 sm:flex-initial bg-slate-100 text-slate-300 border border-slate-100 font-bold px-5 py-3 rounded-xl text-xs flex items-center justify-center space-x-2 cursor-not-allowed"
+        : "flex-1 sm:flex-initial bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold px-5 py-3 rounded-xl transition-all text-xs flex items-center justify-center space-x-2";
+
+      // Toggle Bookmark visual state
+      const isFlagged = flaggedQuestions[index];
+      const bkBtn = document.getElementById('bookmark-btn');
+      const bkText = document.getElementById('bookmark-text');
+      if (isFlagged) {
+        bkBtn.className = "flex-1 sm:flex-initial bg-amber-50 hover:bg-amber-100 text-amber-700 font-bold px-4 py-3 rounded-xl transition-all text-xs flex items-center justify-center space-x-2 border border-amber-200";
+        bkText.innerText = "Flagged / Review";
+        bkBtn.querySelector('i').className = "fa-solid fa-bookmark";
+      } else {
+        bkBtn.className = "flex-1 sm:flex-initial bg-amber-50 hover:bg-amber-100 text-amber-700 font-bold px-4 py-3 rounded-xl transition-all text-xs flex items-center justify-center space-x-2 border border-amber-200";
+        bkText.innerText = "Flag Question";
+        bkBtn.querySelector('i').className = "fa-regular fa-bookmark";
+      }
+
+      renderNavigator();
+    }
+
+    // SELECT OPTIONS
+    function selectOption(optionIndex) {
+      userAnswers[currentQuestionIndex] = optionIndex;
+      // Auto transition to next with slight comfortable timeout
+      setTimeout(() => {
+        if (currentQuestionIndex < 29) {
+          goToNextQuestion();
+        } else {
+          renderNavigator();
+        }
+      }, 200);
+    }
+
+    // NAVIGATIONS
+    function goToPrevQuestion() {
+      if (currentQuestionIndex > 0) {
+        loadQuestion(currentQuestionIndex - 1);
+      }
+    }
+    function goToNextQuestion() {
+      if (currentQuestionIndex < 29) {
+        loadQuestion(currentQuestionIndex + 1);
+      }
+    }
+    function toggleBookmarkCurrent() {
+      flaggedQuestions[currentQuestionIndex] = !flaggedQuestions[currentQuestionIndex];
+      loadQuestion(currentQuestionIndex);
+    }
+
+    // CONFIRM SUBMISSIONS
+    function confirmSubmitQuiz() {
+      let answered = 0;
+      let flagged = 0;
+      let unanswered = 0;
+
+      for (let i = 0; i < 30; i++) {
+        if (userAnswers[i] !== null) answered++;
+        else unanswered++;
+        if (flaggedQuestions[i]) flagged++;
+      }
+
+      document.getElementById('modal-answered-count').innerText = answered;
+      document.getElementById('modal-flagged-count').innerText = flagged;
+      document.getElementById('modal-unanswered-count').innerText = unanswered;
+
+      document.getElementById('submit-modal').classList.remove('hidden');
+    }
+
+    function closeSubmitModal() {
+      document.getElementById('submit-modal').classList.add('hidden');
+    }
+
+    // SUBMIT FINAL EVALUATIONS
+    function submitQuizFinal() {
+      clearInterval(timerInterval);
+      document.getElementById('submit-modal').classList.add('hidden');
+      document.getElementById('quiz-screen').classList.add('hidden');
+      document.getElementById('results-screen').classList.remove('hidden');
+
+      // Calculations metrics
+      let correct = 0;
+      let incorrect = 0;
+      let unattempted = 0;
+
+      for (let i = 0; i < 30; i++) {
+        if (userAnswers[i] === null) {
+          unattempted++;
+        } else if (userAnswers[i] === MCQS[i].correct) {
+          correct++;
+        } else {
+          incorrect++;
+        }
+      }
+
+      const scorePct = Math.round((correct / 30) * 100);
+
+      // Render visuals
+      document.getElementById('result-student-name').innerText = studentData.name;
+      document.getElementById('result-father-name').innerText = studentData.father;
+      
+      const options = { year: 'numeric', month: 'long', day: 'numeric' };
+      document.getElementById('result-date').innerText = new Date().toLocaleDateString('en-US', options);
+
+      // Circular Score SVG Transition
+      document.getElementById('score-percentage').innerText = `${scorePct}%`;
+      const circle = document.getElementById('score-circle');
+      const circumference = 2 * Math.PI * 54;
+      const offset = circumference - (scorePct / 100) * circumference;
+      circle.style.strokeDasharray = `${circumference}`;
+      circle.style.strokeDashoffset = `${offset}`;
+
+      // Stats card details
+      document.getElementById('stats-marks').innerText = `${correct} / 30`;
+      document.getElementById('stats-correct').innerText = correct;
+      document.getElementById('stats-incorrect').innerText = incorrect;
+      document.getElementById('stats-unattempted').innerText = unattempted;
+
+      // Evaluation Remarks & Insights
+      let remarksText = "";
+      if (scorePct >= 85) {
+        remarksText = "Outstanding performance! You display top-tier conceptual command over the structural elements, active site theories, and inhibitive regulations of enzymes. Highly ready for standard exams under Sir Jawad's benchmark.";
+        triggerVictoryConfetti();
+      } else if (scorePct >= 70) {
+        remarksText = "Competent and promising score. Minor gaps exist in identifying specific active site characteristics and inhibitor models. Revise those sections and secure those points.";
+      } else {
+        remarksText = "A critical baseline. Enzyme biochemistry requires thorough revision. Dedicate focus to exact differences between inhibition models and active site parameters.";
+      }
+      document.getElementById('teacher-remarks').innerText = remarksText;
+
+      // Strength / Weakness Topics Compilation
+      const strengths = [];
+      const weaknesses = [];
+
+      MCQS.forEach((q, idx) => {
+        if (userAnswers[idx] === q.correct) {
+          if (!strengths.includes(q.topic)) strengths.push(q.topic);
+        } else {
+          if (!weaknesses.includes(q.topic)) weaknesses.push(q.topic);
+        }
+      });
+
+      const strengthList = document.getElementById('strength-areas');
+      strengthList.innerHTML = strengths.length > 0 
+        ? strengths.slice(0, 4).map(s => `<li class="font-medium text-slate-700">${s}</li>`).join('')
+        : `<li class="text-slate-400">No major strengths recorded.</li>`;
+
+      const weakList = document.getElementById('weak-areas');
+      weakList.innerHTML = weaknesses.length > 0 
+        ? weaknesses.slice(0, 4).map(w => `<li class="font-medium text-slate-700">${w}</li>`).join('')
+        : `<li class="text-slate-400">None! Perfect conceptual profile.</li>`;
+
+      // Draw all review lists
+      renderReviewCards();
+    }
+
+    // CONFETTI LAUNCHER
+    function triggerVictoryConfetti() {
+      confetti({
+        particleCount: 150,
+        spread: 80,
+        origin: { y: 0.6 }
+      });
+    }
+
+    // DRAW ASSESSMENT REVIEWS
+    function renderReviewCards() {
+      const container = document.getElementById('review-cards-container');
+      container.innerHTML = '';
+
+      MCQS.forEach((mcq, idx) => {
+        const studentAns = userAnswers[idx];
+        const isCorrect = studentAns === mcq.correct;
+        const isUnattempted = studentAns === null;
+
+        // Apply filters
+        if (activeFilter === 'correct' && !isCorrect) return;
+        if (activeFilter === 'incorrect' && (isCorrect || isUnattempted)) return;
+        if (activeFilter === 'unattempted' && !isUnattempted) return;
+
+        const card = document.createElement('div');
+        card.className = `border rounded-2xl p-5 sm:p-6 transition-all ${
+          isCorrect 
+            ? 'border-emerald-100 bg-emerald-50/20' 
+            : isUnattempted 
+              ? 'border-slate-200 bg-slate-50/40' 
+              : 'border-rose-100 bg-rose-50/20'
+        }`;
+
+        // Header status
+        let statusBadge = "";
+        if (isCorrect) {
+          statusBadge = `<span class="bg-emerald-100 text-emerald-800 border border-emerald-200 text-[10px] font-bold px-3 py-1 rounded-full"><i class="fa-solid fa-circle-check mr-1"></i> Correct Option</span>`;
+        } else if (isUnattempted) {
+          statusBadge = `<span class="bg-slate-100 text-slate-700 border border-slate-200 text-[10px] font-bold px-3 py-1 rounded-full"><i class="fa-solid fa-circle-minus mr-1"></i> Unattempted</span>`;
+        } else {
+          statusBadge = `<span class="bg-rose-100 text-rose-800 border border-rose-200 text-[10px] font-bold px-3 py-1 rounded-full"><i class="fa-solid fa-circle-xmark mr-1"></i> Incorrect Selected</span>`;
+        }
+
+        // Compilation of options markup
+        let optionsMarkup = "";
+        mcq.options.forEach((opt, oIdx) => {
+          const letter = String.fromCharCode(65 + oIdx);
+          let itemStyle = "border rounded-xl p-3 flex items-center space-x-3 text-xs sm:text-sm font-semibold ";
+          
+          if (oIdx === mcq.correct) {
+            itemStyle += "bg-emerald-500 border-emerald-500 text-white shadow-sm";
+          } else if (oIdx === studentAns) {
+            itemStyle += "bg-rose-500 border-rose-500 text-white shadow-sm";
+          } else {
+            itemStyle += "bg-white border-slate-200 text-slate-700";
+          }
+
+          optionsMarkup += `
+            <div class="${itemStyle}">
+              <span class="w-6 h-6 rounded-md bg-black/10 text-white flex items-center justify-center text-xs">${letter}</span>
+              <span>${opt}</span>
+            </div>
+          `;
+        });
+
+        card.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex flex-wrap justify-between items-center gap-2">
+              <span class="text-xs font-bold text-slate-400">MCQ #${idx + 1} — ${mcq.topic}</span>
+              ${statusBadge}
+            </div>
+            <h4 class="text-sm sm:text-base font-bold text-slate-900">${mcq.question}</h4>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              ${optionsMarkup}
+            </div>
+
+            <!-- Conceptual discussion block -->
+            <div class="bg-white border border-slate-100 p-4 rounded-xl mt-3 space-y-2 text-xs leading-relaxed shadow-sm">
+              <div class="flex items-center space-x-1 text-brand-600 font-bold uppercase tracking-wider">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>Discussion & Concept Notes</span>
+              </div>
+              <p class="text-slate-600">${mcq.explanation}</p>
+              <div class="bg-brand-50 text-brand-800 p-2.5 rounded-lg font-bold border-l-4 border-brand-500">
+                <span class="text-[10px] uppercase text-brand-600 block mb-0.5">High-Yield Target</span>
+                ${mcq.mdcatPoint}
+              </div>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // FILTER CARD ACTIONS
+    function filterReviews(filter) {
+      activeFilter = filter;
+      
+      // Update filters visual
+      ['all', 'correct', 'incorrect', 'unattempted'].forEach(f => {
+        const btn = document.getElementById(`filter-${f}`);
+        if (f === filter) {
+          btn.className = "px-3 py-1.5 rounded-lg text-slate-700 bg-white shadow-xs";
+        } else {
+          btn.className = "px-3 py-1.5 rounded-lg hover:text-slate-700 transition-colors";
+        }
+      });
+
+      renderReviewCards();
+    }
+
+    // ==========================================
+    // PREMIUM PDF GENERATION MATRIX (jsPDF)
+    // ==========================================
+
+    // Simple label cleaner for safe rendering inside the PDF
+    // Strips HTML sub/sup tags and entities for a clean print
+    function cleanLabel(str) {
+      return str.replace(/&nbsp;/g, ' ')
+                .replace(/<\/?sup>/g, '')
+                .replace(/<\/?sub>/g, '')
+                .replace(/&rarr;/g, '->')
+                .replace(/&rightleftharpoons;/g, '<->');
+    }
+
+    // 1. Personal Performance Report
+    function downloadPerformanceReport() {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF('p', 'mm', 'a4');
+      const pageHeight = doc.internal.pageSize.height;
+
+      // Draw Academic Elegant Banner Header
+      doc.setFillColor(37, 99, 235); // Royal Blue
+      doc.rect(0, 0, 210, 40, 'F');
+      
+      doc.setTextColor(255, 255, 255);
+      doc.setFont('Helvetica', 'bold');
+      doc.setFontSize(22);
+      doc.text("CAPITAL COACHING ACADEMY (CCA)", 15, 18);
+      
+      doc.setFont('Helvetica', 'normal');
+      doc.setFontSize(11);
+      doc.setTextColor(219, 234, 254);
+      doc.text("BIOLOGY SYSTEM — CONCEPT INDUCTION METRICS", 15, 24);
+      doc.text(`Supervisor: Sir Jawad  |  Date: ${new Date().toLocaleDateString()}`, 15, 30);
+
+      // Student and Father Summary Table
+      doc.setFillColor(248, 250, 252);
+      doc.rect(15, 48, 180, 28, 'F');
+      doc.setDrawColor(226, 232, 240); // Clean border color
+      doc.rect(15, 48, 180, 28);
+
+      doc.setTextColor(30, 41, 59);
+      doc.setFont('Helvetica', 'bold');
+      doc.setFontSize(11);
+      doc.text("CANDIDATE INFORMATION MATRIX", 20, 54);
+
+      doc.setFont('Helvetica', 'normal');
+      doc.setFontSize(10);
+      doc.text(`Student Name: ${studentData.name}`, 20, 62);
+      doc.text(`Father Name : ${studentData.father}`, 20, 68);
+
+      // Score Metrics Circular Grid Representation
+      let correct = 0;
+      let incorrect = 0;
+      let unattempted = 0;
+      for (let i = 0; i < 30; i++) {
+        if (userAnswers[i] === null) unattempted++;
+        else if (userAnswers[i] === MCQS[i].correct) correct++;
+        else incorrect++;
+      }
+      const scorePct = Math.round((correct / 30) * 100);
+
+      doc.text(`Total MCQs : 30`, 110, 62);
+      doc.text(`Marks Obtained: ${correct} / 30`, 110, 68);
+
+      // Draw horizontal line
+      doc.setDrawColor(226, 232, 240);
+      doc.line(15, 84, 195, 84);
+
+      // Evaluation and Remarks
+      doc.setTextColor(37, 99, 235);
+      doc.setFont('Helvetica', 'bold');
+      doc.setFontSize(11);
+      doc.text("ACADEMY EVALUATION REMARKS", 15, 92);
+
+      doc.setTextColor(71, 85, 105);
+      doc.setFont('Helvetica', 'italic');
+      doc.setFontSize(9.5);
+      const remarkLines = doc.splitTextToSize(document.getElementById('teacher-remarks').innerText, 180);
+      doc.text(remarkLines, 15, 98);
+
+      // Performance Summary Table
+      doc.setFont('Helvetica', 'bold');
+      doc.setTextColor(30, 41, 59);
+      doc.text("TOPIC LEVEL ACCURACY LEDGER", 15, 120);
+
+      const tableData = [];
+      const topicsSet = new Set(MCQS.map(m => m.topic));
+      topicsSet.forEach(topic => {
+        const tQuestions = MCQS.filter(q => q.topic === topic);
+        const tCount = tQuestions.length;
+        const tCorrect = tQuestions.filter(q => userAnswers[q.id - 1] === q.correct).length;
+        const accuracy = Math.round((tCorrect / tCount) * 100);
+        tableData.push([topic, tCount, tCorrect, `${accuracy}%`]);
+      });
+
+      doc.autoTable({
+        startY: 124,
+        head: [['Syllabus Sub-Topic Unit', 'Items', 'Correct Keys', 'Accuracy Rate']],
+        body: tableData,
+        theme: 'striped',
+        headStyles: { fillColor: [37, 99, 235], fontSize: 9, fontStyle: 'bold' },
+        bodyStyles: { fontSize: 8.5 },
+        columnStyles: { 0: { cellWidth: 80 } }
+      });
+
+      // Simple footer watermark
+      doc.setFontSize(8);
+      doc.setTextColor(148, 163, 184);
+      doc.text("This report serves as verification from the Capital Coaching Academy digital assessment engine.", 15, pageHeight - 10);
+
+      doc.save(`CCA_Performance_Report_${studentData.name.replace(/\s+/g, '_')}.pdf`);
+    }
+
+    // 2. Practice Booklet Practice PDF with separate answer keys & discussions
+    function downloadPracticeBooklet() {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF('p', 'mm', 'a4');
+      const pageHeight = doc.internal.pageSize.height;
+
+      // COVER TITLE PAGE FOR PRINTING
+      doc.setDrawColor(37, 99, 235);
+      doc.setLineWidth(1.5);
+      doc.rect(10, 10, 190, pageHeight - 20); // Border
+
+      doc.setDrawColor(226, 232, 240);
+      doc.setLineWidth(0.5);
+      doc.rect(12, 12, 186, pageHeight - 24);
+
+      // CCA Mock Stamp Logo
+      doc.setFillColor(37, 99, 235);
+      doc.rect(75, 40, 60, 20, 'F');
+      doc.setFont('Helvetica', 'bold');
+      doc.setFontSize(20);
+      doc.setTextColor(255, 255, 255);
+      doc.text("C C A", 92, 53);
+
+      doc.setTextColor(30, 41, 59);
+      doc.setFontSize(18);
+      doc.text("Capital Coaching Academy", 105, 80, { align: "center" });
+
+      doc.setFontSize(12);
+      doc.setFont('Helvetica', 'normal');
+      doc.text("Official Standardized Series Booklet", 105, 88, { align: "center" });
+
+      doc.line(40, 100, 170, 100);
+
+      // Topic Meta details
+      doc.setFontSize(14);
+      doc.setFont('Helvetica', 'bold');
+      doc.text("BIOLOGY EXAM PRACTICE HANDOUT", 105, 115, { align: "center" });
+
+      doc.setFontSize(11);
+      doc.setFont('Helvetica', 'normal');
+      doc.setTextColor(71, 85, 105);
+      doc.text("Topic Unit: Models of Action, Inhibitors & Active Site", 105, 124, { align: "center" });
+      doc.text("Supervising Faculty: Sir Jawad", 105, 131, { align: "center" });
+      doc.text(`Total Questions: 30 Conceptual MCQs`, 105, 138, { align: "center" });
+
+      // Practice note
+      doc.setFillColor(241, 245, 249);
+      doc.rect(30, 160, 150, 40, 'F');
+      doc.setTextColor(30, 41, 59);
+      doc.setFont('Helvetica', 'bold');
+      doc.setFontSize(10);
+      doc.text("STUDENT SELF-ASSESSMENT DIRECTIVE:", 35, 170);
+      doc.setFont('Helvetica', 'normal');
+      doc.setFontSize(9);
+      const directiveText = "This resource booklet contains 30 professional level multiple choice questions constructed focusing strictly on active site structures, enzyme action models (Lock & Key/Induced Fit), and modes of enzyme inhibition. Attempt all items independently without tools. Verify answers in the discussion table appended at the final segment.";
+      const splittedDirectives = doc.splitTextToSize(directiveText, 140);
+      doc.text(splittedDirectives, 35, 176);
+
+      doc.setFontSize(8);
+      doc.setTextColor(148, 163, 184);
+      doc.text("Syllabus Verification Date: June 2026", 105, 260, { align: "center" });
+
+      // BEGIN PRINTABLE MCQS
+      doc.addPage();
+      let currentY = 20;
+
+      MCQS.forEach((mcq, idx) => {
+        // Safe check for page bounds
+        if (currentY > 240) {
+          doc.addPage();
+          currentY = 20;
+        }
+
+        doc.setTextColor(30, 41, 59);
+        doc.setFont('Helvetica', 'bold');
+        doc.setFontSize(10);
+        
+        const qLines = doc.splitTextToSize(`Q${idx + 1}. ${cleanLabel(mcq.question)}`, 180);
+        doc.text(qLines, 15, currentY);
+        currentY += qLines.length * 5 + 2;
+
+        // Render A, B, C, D choices vertically stacked
+        doc.setFont('Helvetica', 'normal');
+        doc.setFontSize(9);
+        mcq.options.forEach((opt, oIdx) => {
+          const optLetter = String.fromCharCode(65 + oIdx);
+          doc.text(`   [ ${optLetter} ]  ${cleanLabel(opt)}`, 15, currentY);
+          currentY += 5;
+        });
+
+        currentY += 4; // space between questions
+      });
+
+      // ANSWER KEYS AND DISCUSSION SECTION
+      doc.addPage();
+      doc.setFont('Helvetica', 'bold');
+      doc.setFontSize(14);
+      doc.setTextColor(37, 99, 235);
+      doc.text("ANSWER KEY & DISCUSSION INDEX", 15, 20);
+
+      doc.setFontSize(9);
+      doc.setFont('Helvetica', 'normal');
+      doc.setTextColor(71, 85, 105);
+      doc.text("High-Yield discussion sheets verifying textbook rationale across biochemistry queries.", 15, 26);
+
+      // Create beautiful key table
+      const keyTableData = MCQS.map((m, i) => {
+        const optionLetter = String.fromCharCode(65 + m.correct);
+        return [
+          i + 1,
+          cleanLabel(m.question),
+          optionLetter,
+          cleanLabel(m.options[m.correct]),
+          cleanLabel(m.explanation)
+        ];
+      });
+
+      doc.autoTable({
+        startY: 32,
+        head: [['MCQ', 'Question Statement', 'Key', 'Correct Rationale', 'Discussion & Explanation']],
+        body: keyTableData,
+        theme: 'grid',
+        headStyles: { fillColor: [37, 99, 235], fontSize: 8.5, fontStyle: 'bold' },
+        bodyStyles: { fontSize: 7.5 },
+        columnStyles: {
+          0: { cellWidth: 10, fontStyle: 'bold' },
+          1: { cellWidth: 50 },
+          2: { cellWidth: 10, cellPadding: 2, fontStyle: 'bold', halign: 'center' },
+          3: { cellWidth: 40 },
+          4: { cellWidth: 70 }
+        }
+      });
+
+      doc.save("CCA_Biology_Practice_Booklet.pdf");
+    }
+  </script>
+</body>
+</html>
